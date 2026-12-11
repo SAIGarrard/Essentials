@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 5951926443814750480}
   - component: {fileID: 1665281631941734237}
   m_Layer: 13
-  m_Name: FalseKey
+  m_Name: 2ndKey
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

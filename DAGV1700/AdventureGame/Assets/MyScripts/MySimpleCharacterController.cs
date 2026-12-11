@@ -1,4 +1,5 @@
 using UnityEngine;
+//using UnityEngine.Events;
 
 /// <summary>
 /// The SimpleCharacterController class controls basic movement of a 2D platformer character.
@@ -6,6 +7,7 @@ using UnityEngine;
 /// </summary>
 [Tooltip("Controls basic movement of a 2D platformer character.")]
 [RequireComponent(typeof(CharacterController))]
+//[RequireComponent(typeof(BoxCollider))]
 public class MySimpleCharacterController : MonoBehaviour
 {
     [Tooltip("The speed at which the character moves horizontally.")]
@@ -23,8 +25,8 @@ public class MySimpleCharacterController : MonoBehaviour
     private int jumpCount = 0;
     private int maxJumps = 2;
     //add a roll to the character controller
-   
-    
+
+    public bool inTube = false;
 
     /// <summary>
     /// Initialize required components.
@@ -40,16 +42,72 @@ public class MySimpleCharacterController : MonoBehaviour
     /// </summary>
     private void Update()
     {
-        MoveCharacter();
-        controller.Move(velocity * Time.deltaTime);
-        ApplyGravity();
-        KeepCharacterOnXAxis();
+
+        if (Input.GetButtonDown("Fire1"))
+        {
+            inTube = true;
+        }
+        else if (Input.GetButtonDown("Fire2"))
+        {
+            inTube = false;
+        }
+
+
+        if (inTube == true)
+        {
+            // Handle horizontal movement
+            var moveInputH = Input.GetAxis("Horizontal");
+            var moveH = new Vector3(moveInputH, 0f, 0f) * (moveSpeed * Time.deltaTime);
+            controller.Move(moveH);
+
+            // Handle veritcal movement
+            var moveInputV = Input.GetAxis("Vertical");
+            var moveV = new Vector3(0f, moveInputV, 0f) * (moveSpeed * Time.deltaTime);
+            controller.Move(moveV);
+
+            // Turn off gravity
+            gravity = 0f;
+
+            KeepCharacterOnXAxis();
+        }
+        else
+        {
+            gravity = -9.81f;
+            MoveCharacterHorizontal();
+            controller.Move(velocity * Time.deltaTime);
+            ApplyGravity();
+            KeepCharacterOnXAxis();
+        }
+    }
+    ///Triggers "Intube" on collision
+    /*public UnityEvent awakeEvent, triggerEvent;
+
+    private void Awake()
+    {
+        awakeEvent.Invoke();
+        GetComponent<BoxCollider>().isTrigger = true;
+    }*/
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("GrassRoom") && inTube == true)
+        {
+            inTube = false;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.CompareTag("GrassRoom") && inTube == false)
+        {
+            inTube = true;
+        }
     }
 
     /// <summary>
     /// Handles horizontal movement and jumping.
     /// </summary>
-    private void MoveCharacter()
+    private void MoveCharacterHorizontal()
     {
         // Handle horizontal movement
         var moveInput = Input.GetAxis("Horizontal");
