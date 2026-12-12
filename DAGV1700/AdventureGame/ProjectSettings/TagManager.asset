@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - GrassRoom
+  - JumpPlus
   layers:
   - Default
   - TransparentFX

@@ -43,15 +43,19 @@ public class MySimpleCharacterController : MonoBehaviour
     private void Update()
     {
 
-        if (Input.GetButtonDown("Fire1"))
+        /*if (Input.GetButtonDown("Fire1"))
         {
             inTube = true;
         }
         else if (Input.GetButtonDown("Fire2"))
         {
             inTube = false;
-        }
+        }*/
 
+        /*if (Input.GetButtonDown("Fire1"))
+        {
+            jumpForce += 0.3f;
+        }*/
 
         if (inTube == true)
         {
@@ -90,6 +94,10 @@ public class MySimpleCharacterController : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        if (other.CompareTag("JumpPlus"))
+        {
+            jumpForce += 0.3f;
+        }
         if (other.CompareTag("GrassRoom") && inTube == true)
         {
             inTube = false;
