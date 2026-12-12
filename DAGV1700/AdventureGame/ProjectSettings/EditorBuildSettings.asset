@@ -8,9 +8,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ferret Game/Start Scene.unity
     guid: 8085006a400d6d74ebe25b1ec4251608
-  - enabled: 0
-    path: Assets/Scenes/Practice Game/Level 1.unity
-    guid: 2b2774242e4897041a4f3abe593dc924
   - enabled: 1
     path: Assets/Scenes/Ferret Game/Main Scene.unity
     guid: a759b79b5e73bc4489758445e299bd15
